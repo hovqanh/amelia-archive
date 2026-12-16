@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Amelia Ho's photo archive, arranged like a museum wall.">
+  <title>Photos — Amelia Ho</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="photos">
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Amelia Ho</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">About</a>
+      <a href="library.html">Library</a>
+      <a href="essays.html">Essays</a>
+      <a href="photos.html" aria-current="page">Photos</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <header class="page-heading">
+      <p class="eyebrow">Photo archive</p>
+      <h1>Photos</h1>
+      <p>A quiet wall for images worth keeping. Click any piece to view it larger.</p>
+    </header>
+
+    <section class="toolbar compact-toolbar" aria-label="Filter photographs">
+      <label>
+        <span>Search</span>
+        <input id="photo-search" type="search" placeholder="Title, place, or series">
+      </label>
+      <label>
+        <span>Series</span>
+        <select id="photo-series">
+          <option value="all">All series</option>
+        </select>
+      </label>
+      <p id="photo-count" class="toolbar-count" aria-live="polite"></p>
+    </section>
+
+    <section id="photo-wall" class="photo-wall" aria-label="Photographs"></section>
+    <p id="photo-empty" class="empty" hidden>No photographs match that search.</p>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> Amelia Ho</span>
+    <a href="index.html">Back to About</a>
+  </footer>
+
+  <dialog id="detail-dialog" class="detail-dialog photo-dialog">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <div id="dialog-content"></div>
+    <div class="photo-nav">
+      <button id="photo-prev" type="button">← Previous</button>
+      <button id="photo-next" type="button">Next →</button>
+    </div>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Essays and writing by Amelia Ho.">
+  <title>Essays — Amelia Ho</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="essays">
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Amelia Ho</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">About</a>
+      <a href="library.html">Library</a>
+      <a href="essays.html" aria-current="page">Essays</a>
+      <a href="photos.html">Photos</a>
+    </nav>
+  </header>
+
+  <main class="page essays-page">
+    <header class="page-heading centered-heading">
+      <p class="eyebrow">Writing</p>
+      <h1>Essays</h1>
+      <p>Notes, reflections, and longer pieces — kept clean, without subscriptions or ads.</p>
+    </header>
+
+    <section class="toolbar compact-toolbar" aria-label="Filter essays">
+      <label>
+        <span>Search</span>
+        <input id="essay-search" type="search" placeholder="Search essays">
+      </label>
+      <label>
+        <span>Topic</span>
+        <select id="essay-topic">
+          <option value="all">All topics</option>
+        </select>
+      </label>
+    </section>
+
+    <section id="essay-list" class="essay-list" aria-label="Essay list"></section>
+    <p id="essay-empty" class="empty" hidden>No essays match that search.</p>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> Amelia Ho</span>
+    <a href="index.html">Back to About</a>
+  </footer>
+
+  <dialog id="detail-dialog" class="detail-dialog article-dialog">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+# Amelia Ho — personal archive
+
+A four-page static website for GitHub Pages. Uniform white background,
+Helvetica / sleek sans-serif throughout, no build step and no dependencies.
+
+## Pages
+
+1. `index.html` — About / profile
+2. `library.html` — Reading library with shelves
+3. `essays.html` — Clean essay index and reading view
+4. `photos.html` — Museum-wall photo archive with lightbox
+
+The small top navigation is only there so visitors can move between your four
+pages. There is no sidebar, subscription box, or advertising.
+
+## Preview locally
+
+Open `index.html`, or run this from the site folder:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit <http://localhost:8000>.
+
+## Edit your content
+
+### Profile
+
+Edit `index.html` directly:
+
+- Replace the portrait placeholder with `images/profile.jpg`.
+- Rewrite the biography paragraphs in your own voice.
+- Update Currently / Interests / Tools / Elsewhere.
+- Replace the Likes and Dislikes text.
+
+### Books, essays, and photographs
+
+Edit `content.js`. It contains three lists:
+
+- `BOOKS` — title, author, year, section, shelf, status, favorite, cover, note
+- `ESSAYS` — title, date, topic, reading time, image, excerpt, body paragraphs
+- `PHOTOS` — title, series, date, location, image, ratio, caption
+
+Sample entries are placeholders. If an image or cover path is empty, the site
+creates a clean placeholder automatically.
+
+Put files here:
+
+- Book covers: `covers/`
+- Profile, essay, and gallery images: `images/`
+
+Example paths:
+
+```js
+cover: "covers/my-book.jpg"
+image: "images/vietnam-01.jpg"
+```
+
+For photographs, `ratio` controls the frame shape. Useful values include
+`"4 / 5"`, `"3 / 2"`, `"1 / 1"`, `"3 / 4"`, and `"16 / 9"`.
+
+## Publish on GitHub Pages
+
+1. Create a GitHub repository.
+   - For `https://YOUR-USERNAME.github.io/`, name it `YOUR-USERNAME.github.io`.
+   - Any other repository name also works and gives you a project URL.
+2. Copy the contents of this folder into the repository.
+3. Commit and push to the `main` branch.
+4. Open **Settings → Pages** in the repository.
+5. Under **Build and deployment**, select **Deploy from a branch**, then
+   `main` and `/ (root)`.
+6. GitHub will show the published URL after deployment.
+
+## Files
+
+- `index.html`, `library.html`, `essays.html`, `photos.html` — the four pages
+- `style.css` — shared white / Helvetica design system
+- `content.js` — books, essays, and photographs
+- `app.js` — search, filters, dialogs, and photo lightbox
+- `covers/` — book cover images
+- `images/` — profile, essay, and gallery images
+- `.nojekyll` — serve files exactly as written on GitHub Pages
