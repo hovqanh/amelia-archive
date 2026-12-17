@@ -16,7 +16,8 @@ const dialogContent = $("#dialog-content");
 
 function openDialog(html) {
   dialogContent.innerHTML = html;
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
 }
 
 if (dialog) {
@@ -132,69 +133,118 @@ if (document.body.dataset.page === "library") {
 }
 
 /* ---------------- Essays ---------------- */
+/* Essay data lives in essays.js (loaded only by essays.html). */
 
-function essayImage(essay, className = "essay-thumb") {
-  if (essay.image) {
-    return `<img class="${className}" src="${escapeHtml(essay.image)}" alt="" loading="lazy">`;
-  }
-  return `<div class="${className} image-placeholder" style="--placeholder:${escapeHtml(essay.color || "#eee")}" aria-hidden="true"><span>${escapeHtml(essay.topic)}</span></div>`;
+function essaySearchText(essay) {
+  return [essay.title, essay.subtitle, essay.date, essay.bodyHtml.replace(/<[^>]*>/g, " ")]
+    .join(" ")
+    .toLowerCase();
+}
+
+function essayRow(essay, index) {
+  return `
+    <article class="essay-row">
+      <div class="essay-row-text">
+        <h3><button class="text-button" type="button" data-essay="${index}">${escapeHtml(essay.title)}</button></h3>
+        <p class="essay-subtitle">${escapeHtml(essay.subtitle)}</p>
+        <p class="essay-meta">${escapeHtml(essay.date)}</p>
+      </div>
+      <button class="essay-image-button" type="button" data-essay="${index}" aria-label="Read ${escapeHtml(essay.title)}">
+        <img class="essay-thumb" src="${escapeHtml(essay.image)}" alt="" loading="lazy">
+      </button>
+    </article>`;
 }
 
 function renderEssays() {
+  const featured = $("#essay-featured");
   const list = $("#essay-list");
-  if (!list) return;
+  if (!featured || !list || typeof ESSAYS === "undefined") return;
 
   const query = $("#essay-search").value.trim().toLowerCase();
-  const topic = $("#essay-topic").value;
-  const essays = ESSAYS
+  const matches = ESSAYS
     .map((essay, index) => ({ essay, index }))
-    .filter(({ essay }) => topic === "all" || essay.topic === topic)
-    .filter(({ essay }) =>
-      [essay.title, essay.topic, essay.excerpt].join(" ").toLowerCase().includes(query),
-    );
+    .filter(({ essay }) => !query || essaySearchText(essay).includes(query));
 
-  list.innerHTML = essays.map(({ essay, index }) => `
-    <article class="essay-row">
-      <button class="essay-image-button" type="button" data-essay="${index}" aria-label="Read ${escapeHtml(essay.title)}">
-        ${essayImage(essay)}
-      </button>
-      <div>
-        <p class="essay-meta">${escapeHtml(essay.date)} · ${escapeHtml(essay.topic)} · ${escapeHtml(essay.minutes)} min read</p>
-        <h2><button class="text-button" type="button" data-essay="${index}">${escapeHtml(essay.title)}</button></h2>
-        <p>${escapeHtml(essay.excerpt)}</p>
-        <button class="read-more" type="button" data-essay="${index}">Read essay →</button>
-      </div>
-    </article>`).join("");
+  if (!query && matches.length) {
+    const { essay, index } = matches[0];
+    featured.innerHTML = `
+      <article class="essay-featured">
+        <div class="essay-featured-text">
+          <p class="eyebrow">Latest essay</p>
+          <h2><button class="text-button" type="button" data-essay="${index}">${escapeHtml(essay.title)}</button></h2>
+          <p class="essay-subtitle">${escapeHtml(essay.subtitle)}</p>
+          <p class="essay-meta">${escapeHtml(essay.date)}</p>
+          <button class="read-more" type="button" data-essay="${index}">Read the latest <span aria-hidden="true">→</span></button>
+        </div>
+        <button class="essay-image-button" type="button" data-essay="${index}" aria-label="Read ${escapeHtml(essay.title)}">
+          <img class="essay-featured-image" src="${escapeHtml(essay.image)}" alt="" loading="lazy">
+        </button>
+      </article>`;
+    $("#recent-heading").textContent = "Recent posts";
+    list.innerHTML = matches.slice(1).map(({ essay, index }) => essayRow(essay, index)).join("");
+  } else {
+    featured.innerHTML = "";
+    $("#recent-heading").textContent = matches.length ? "Search results" : "";
+    list.innerHTML = matches.map(({ essay, index }) => essayRow(essay, index)).join("");
+  }
 
-  $("#essay-empty").hidden = essays.length !== 0;
+  $("#essay-empty").hidden = matches.length !== 0;
 }
 
-if (document.body.dataset.page === "essays") {
-  const topicSelect = $("#essay-topic");
-  [...new Set(ESSAYS.map((essay) => essay.topic))].sort().forEach((topic) => {
-    const option = document.createElement("option");
-    option.value = topic;
-    option.textContent = topic;
-    topicSelect.append(option);
+function openEssay(index) {
+  const essay = ESSAYS[index];
+  if (!essay) return;
+  const more = ESSAYS
+    .map((other, otherIndex) => ({ other, otherIndex }))
+    .filter(({ otherIndex }) => otherIndex !== index);
+  openDialog(`
+    <article class="article">
+      <header class="article-header">
+        <h2>${escapeHtml(essay.title)}</h2>
+        <p class="article-subtitle">${escapeHtml(essay.subtitle)}</p>
+        <p class="article-date">${escapeHtml(essay.date)}</p>
+      </header>
+      <div class="article-body">${essay.bodyHtml}</div>
+      <nav class="more-essays" aria-label="More essays">
+        <h3>More essays</h3>
+        ${more.map(({ other, otherIndex }) => `
+          <button class="more-essay" type="button" data-essay="${otherIndex}">
+            <img src="${escapeHtml(other.image)}" alt="" loading="lazy">
+            <span>
+              <strong>${escapeHtml(other.title)}</strong>
+              <small>${escapeHtml(other.date)}</small>
+            </span>
+          </button>`).join("")}
+      </nav>
+    </article>`);
+}
+
+if (document.body.dataset.page === "essays" && typeof ESSAYS !== "undefined") {
+  renderEssays();
+  $("#essay-search").addEventListener("input", renderEssays);
+
+  document.querySelector(".essays-page").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-essay]");
+    if (button) openEssay(Number(button.dataset.essay));
   });
 
-  renderEssays();
-  ["#essay-search", "#essay-topic"].forEach((selector) =>
-    $(selector).addEventListener("input", renderEssays),
-  );
-
-  $("#essay-list").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-essay]");
-    if (!button) return;
-    const essay = ESSAYS[Number(button.dataset.essay)];
-    openDialog(`
-      <article class="article">
-        ${essay.image ? essayImage(essay, "article-image") : ""}
-        <p class="eyebrow">${escapeHtml(essay.topic)}</p>
-        <h2>${escapeHtml(essay.title)}</h2>
-        <p class="dialog-subtitle">${escapeHtml(essay.date)} · ${escapeHtml(essay.minutes)} min read</p>
-        ${essay.body.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
-      </article>`);
+  /* Inside the reading dialog: "More essays" swaps the article, and
+     footnote anchors scroll within the dialog instead of navigating. */
+  dialogContent.addEventListener("click", (event) => {
+    const moreButton = event.target.closest("[data-essay]");
+    if (moreButton) {
+      openEssay(Number(moreButton.dataset.essay));
+      return;
+    }
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor) {
+      const target = dialogContent.querySelector(`#${CSS.escape(anchor.getAttribute("href").slice(1))}`);
+      if (target) {
+        event.preventDefault();
+        target.scrollIntoView({ block: "start" });
+        target.focus({ preventScroll: true });
+      }
+    }
   });
 }
 

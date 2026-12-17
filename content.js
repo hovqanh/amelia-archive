@@ -448,53 +448,7 @@ const BOOKS = [
   },
 ];
 
-const ESSAYS = [
-  {
-    title: "Sample Essay: On Keeping an Archive",
-    date: "December 16, 2026",
-    topic: "Archive",
-    minutes: 4,
-    image: "", // e.g. "images/archive-essay.jpg"
-    color: "#e8e2d5",
-    excerpt:
-      "A short introduction to why we save photographs, books, tickets, screenshots, and sentences — and what those small records become over time.",
-    body: [
-      "Replace this sample essay with your own writing. Each string in the body list becomes a paragraph.",
-      "You can keep essays short and personal, or use this page for longer pieces. The list stays clean either way: title, date, topic, and a brief excerpt.",
-      "When you are ready, add an image path above and this essay will show a thumbnail in the list and a larger image at the top of the reading view.",
-    ],
-  },
-
-  {
-    title: "Sample Essay: Notes From a Slow Morning",
-    date: "December 2026",
-    topic: "Journal",
-    minutes: 3,
-    image: "",
-    color: "#dde5e8",
-    excerpt:
-      "A placeholder for a reflective piece — the kind of writing that belongs beside photographs rather than underneath them.",
-    body: [
-      "This is placeholder text. Paste your essay here, one paragraph at a time.",
-      "Quotation marks inside a paragraph need care in JavaScript. Use curly quotes (“like this”) to avoid breaking the file.",
-    ],
-  },
-
-  {
-    title: "Sample Essay: What Law School Is Teaching Me",
-    date: "December 2026",
-    topic: "Law school",
-    minutes: 6,
-    image: "",
-    color: "#e5dede",
-    excerpt:
-      "A sample entry for school, work, and the questions that follow you home after class.",
-    body: [
-      "Replace this with your own reflection.",
-      "The topic filter at the top of the Essays page is built automatically from the topic fields in this file.",
-    ],
-  },
-];
+/* Essays now live in essays.js (loaded by essays.html). */
 
 const PHOTOS = [
   {

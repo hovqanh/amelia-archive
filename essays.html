@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Essays and writing by Amelia Ho.">
+  <meta name="description" content="Essays — dreams, desires, and everything that i consumed.">
   <title>Essays — Amelia Ho</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -19,25 +19,22 @@
   </header>
 
   <main class="page essays-page">
-    <header class="page-heading centered-heading">
-      <p class="eyebrow">Writing</p>
+    <header class="page-heading centered-heading essays-heading">
+      <p class="eyebrow">Essays</p>
       <h1>Essays</h1>
-      <p>Notes, reflections, and longer pieces — kept clean, without subscriptions or ads.</p>
+      <p>dreams, desires, and everything that i consumed</p>
     </header>
 
-    <section class="toolbar compact-toolbar" aria-label="Filter essays">
+    <section class="toolbar compact-toolbar essay-toolbar" aria-label="Search essays">
       <label>
         <span>Search</span>
         <input id="essay-search" type="search" placeholder="Search essays">
       </label>
-      <label>
-        <span>Topic</span>
-        <select id="essay-topic">
-          <option value="all">All topics</option>
-        </select>
-      </label>
     </section>
 
+    <section id="essay-featured" aria-label="Latest essay"></section>
+
+    <h2 id="recent-heading" class="recent-heading">Recent posts</h2>
     <section id="essay-list" class="essay-list" aria-label="Essay list"></section>
     <p id="essay-empty" class="empty" hidden>No essays match that search.</p>
   </main>
@@ -52,7 +49,7 @@
     <div id="dialog-content"></div>
   </dialog>
 
-  <script src="content.js"></script>
+  <script src="essays.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
