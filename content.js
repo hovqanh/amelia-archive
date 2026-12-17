@@ -1,9 +1,5 @@
 // ============================================================
-// EDIT YOUR CONTENT HERE
-// BOOKS were imported from Amelia's Goodreads Read shelf (13 books)
-// on December 16, 2026. Notes condense her Goodreads reviews.
-// Add each cover path in the cover field after uploading it to covers/.
-// Essays and photos below are still sample entries to replace.
+
 // ============================================================
 
 const BOOKS = [
@@ -13,7 +9,7 @@ const BOOKS = [
     year: 2019,
     section: "recent",
     shelf: "Short stories",
-    status: "read",
+    format: "Book", // Book | Essay | Poem
     favorite: false,
     dateRead: "June 15, 2026",
     cover: "", // add: "covers/someone-who-will-love-you.jpg"
@@ -26,7 +22,7 @@ const BOOKS = [
     year: 1944,
     section: "recent",
     shelf: "Philosophy & spirituality",
-    status: "read",
+    format: "Book", // Book | Essay | Poem
     favorite: false,
     dateRead: "March 24, 2026",
     cover: "", // add: "covers/feeling-is-the-secret.jpg"
@@ -39,7 +35,7 @@ const BOOKS = [
     year: 1991,
     section: "recent",
     shelf: "Art history",
-    status: "read",
+    format: "Book", // Book | Essay | Poem
     favorite: false,
     dateRead: "July 23, 2024",
     cover: "", // add: "covers/brushes-with-power.jpg"
@@ -52,7 +48,7 @@ const BOOKS = [
     year: 2018,
     section: "library",
     shelf: "Memoir",
-    status: "read",
+    format: "Book", // Book | Essay | Poem
     favorite: false,
     dateRead: "September 27, 2023",
     cover: "", // add: "covers/everything-i-know-about-love.jpg"
@@ -65,7 +61,7 @@ const BOOKS = [
     year: 2023,
     section: "library",
     shelf: "Mystery",
-    status: "read",
+    format: "Book", // Book | Essay | Poem
     favorite: false,
     dateRead: "September 5, 2023",
     cover: "", // add: "covers/peg-and-rose-solve-a-murder.jpg"
@@ -78,7 +74,7 @@ const BOOKS = [
     year: 2000,
     section: "library",
     shelf: "Memoir",
-    status: "read",
+    format: "Book", // Book | Essay | Poem
     favorite: false,
     dateRead: "August 19, 2023",
     cover: "", // add: "covers/waiting.jpg"
@@ -91,7 +87,7 @@ const BOOKS = [
     year: 2017,
     section: "library",
     shelf: "Literary theory",
-    status: "read",
+    format: "Essay", // Book | Essay | Poem
     favorite: false,
     dateRead: "August 2, 2023",
     cover: "", // add: "covers/death-of-the-author-analysis.jpg"
@@ -104,7 +100,7 @@ const BOOKS = [
     year: 1979,
     section: "library",
     shelf: "Fiction",
-    status: "read",
+    format: "Book", // Book | Essay | Poem
     favorite: false,
     dateRead: "July 30, 2023",
     cover: "", // add: "covers/the-book-of-laughter-and-forgetting.jpg"
@@ -117,7 +113,7 @@ const BOOKS = [
     year: 1997,
     section: "library",
     shelf: "Philosophy & spirituality",
-    status: "read",
+    format: "Book", // Book | Essay | Poem
     favorite: false,
     dateRead: "June 20, 2023",
     cover: "", // add: "covers/the-four-agreements.jpg"
@@ -130,7 +126,7 @@ const BOOKS = [
     year: 2020,
     section: "library",
     shelf: "Essays & poetry",
-    status: "read",
+    format: "Essays & poems", // Book | Essay | Poem
     favorite: false,
     dateRead: "May 5, 2023",
     cover: "", // add: "covers/a-history-of-my-brief-body.jpg"
@@ -143,7 +139,7 @@ const BOOKS = [
     year: 2005,
     section: "library",
     shelf: "Memoir",
-    status: "read",
+    format: "Book", // Book | Essay | Poem
     favorite: false,
     dateRead: "May 5, 2023",
     cover: "", // add: "covers/the-year-of-magical-thinking.jpg"
@@ -156,7 +152,7 @@ const BOOKS = [
     year: 2021,
     section: "library",
     shelf: "Poetry & criticism",
-    status: "read",
+    format: "Book", // Book | Essay | Poem
     favorite: false,
     dateRead: "April 20, 2023",
     cover: "", // add: "covers/keatss-odes.jpg"
@@ -169,7 +165,7 @@ const BOOKS = [
     year: 1948,
     section: "library",
     shelf: "Fiction",
-    status: "read",
+    format: "Book", // Book | Essay | Poem
     favorite: false,
     dateRead: "April 13, 2023",
     cover: "", // add: "covers/no-longer-human.jpg"
