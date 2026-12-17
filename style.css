@@ -360,7 +360,8 @@ a:focus-visible {
   line-height: 1.35;
 }
 .book-format { color: var(--muted) !important; font-size: 0.78rem !important; letter-spacing: 0.08em; text-transform: uppercase; }
-.library-toolbar { grid-template-columns: minmax(240px, 520px); }
+.library-toolbar { grid-template-columns: minmax(240px, 520px) auto; }
+.favorite-note { margin: 0 0 6px; color: var(--ink); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* Essays */
 
