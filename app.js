@@ -223,99 +223,69 @@ if (document.body.dataset.page === "essays" && typeof ESSAYS !== "undefined") {
 
 }
 
-/* ---------------- Photos ---------------- */
+/* ---------------- Photos ----------------
+   Index: sleek two-column grid, faint dividers, title on hover.
+   Gallery: split rows — photo left, caption box right, one row each. */
 
-let visiblePhotoIndexes = [];
-let currentPhotoPosition = 0;
-
-function photoImage(photo, className = "photo-image") {
-  if (photo.image) {
-    return `<img class="${className}" src="${escapeHtml(photo.image)}" alt="${escapeHtml(photo.title)}" loading="lazy" style="aspect-ratio:${escapeHtml(photo.ratio || "4 / 3")}">`;
+function galleryCover(gallery) {
+  if (gallery.cover) {
+    return `<img class="gallery-cover" src="${escapeHtml(gallery.cover)}" alt="" loading="lazy">`;
   }
-  return `
-    <div class="${className} image-placeholder photo-placeholder" style="--placeholder:${escapeHtml(photo.color || "#eee")}; aspect-ratio:${escapeHtml(photo.ratio || "4 / 3")}" aria-hidden="true">
-      <span>${escapeHtml(photo.series)}</span>
-    </div>`;
+  return `<div class="gallery-cover image-placeholder" style="--placeholder:${escapeHtml(gallery.color || "#eee")}" aria-hidden="true"><span>${escapeHtml(gallery.title)}</span></div>`;
 }
 
-function renderPhotos() {
-  const wall = $("#photo-wall");
-  if (!wall) return;
-
-  const query = $("#photo-search").value.trim().toLowerCase();
-  const series = $("#photo-series").value;
-  const photos = PHOTOS
-    .map((photo, index) => ({ photo, index }))
-    .filter(({ photo }) => series === "all" || photo.series === series)
-    .filter(({ photo }) =>
-      [photo.title, photo.series, photo.location, photo.caption]
-        .join(" ")
-        .toLowerCase()
-        .includes(query),
-    );
-
-  visiblePhotoIndexes = photos.map(({ index }) => index);
-  wall.innerHTML = photos.map(({ photo, index }) => `
-    <figure class="framed-photo">
-      <button type="button" data-photo="${index}" aria-label="View ${escapeHtml(photo.title)} larger">
-        ${photoImage(photo)}
-      </button>
-      <figcaption>
-        <strong>${escapeHtml(photo.title)}</strong>
-        <span>${escapeHtml(photo.location)} · ${escapeHtml(photo.date)}</span>
-      </figcaption>
-    </figure>`).join("");
-
-  $("#photo-empty").hidden = photos.length !== 0;
-  $("#photo-count").textContent = `${photos.length} ${photos.length === 1 ? "photograph" : "photographs"}`;
+function photoCell(photo) {
+  if (photo.image) {
+    return `<img class="row-photo" src="${escapeHtml(photo.image)}" alt="${escapeHtml(photo.title)}" loading="lazy" style="aspect-ratio:${escapeHtml(photo.ratio || "4 / 3")}">`;
+  }
+  return `<div class="row-photo image-placeholder" style="--placeholder:${escapeHtml(photo.color || "#eee")}; aspect-ratio:${escapeHtml(photo.ratio || "4 / 3")}" aria-hidden="true"><span>${escapeHtml(photo.title)}</span></div>`;
 }
 
-function showPhoto(index) {
-  const photo = PHOTOS[index];
-  currentPhotoPosition = visiblePhotoIndexes.indexOf(index);
-  openDialog(`
-    <figure class="photo-view">
-      ${photoImage(photo, "photo-image large-photo")}
-      <figcaption>
+function renderGalleryIndex() {
+  const grid = $("#gallery-grid");
+  if (!grid) return;
+  grid.innerHTML = GALLERIES.map((gallery) => `
+    <a class="gallery-tile" href="photos.html#${escapeHtml(gallery.slug)}" aria-label="Open the ${escapeHtml(gallery.title)} gallery">
+      ${galleryCover(gallery)}
+      <span class="gallery-tile-title">
+        <strong>${escapeHtml(gallery.title)}</strong>
+        <small>${escapeHtml([gallery.location, gallery.date].filter(Boolean).join(" · "))} · ${gallery.photos.length} photos</small>
+      </span>
+    </a>`).join("");
+}
+
+function renderGallery(slug) {
+  const gallery = GALLERIES.find((g) => g.slug === slug);
+  const index = $("#gallery-index");
+  const view = $("#gallery-view");
+  if (!gallery) {
+    index.hidden = false;
+    view.hidden = true;
+    document.title = "Photos — Amelia Ho";
+    return;
+  }
+  index.hidden = true;
+  view.hidden = false;
+  document.title = `${gallery.title} — Photos — Amelia Ho`;
+  $("#gallery-meta").textContent = [gallery.location, gallery.date].filter(Boolean).join(" · ");
+  $("#gallery-title").textContent = gallery.title;
+  $("#gallery-description").textContent = gallery.description || "";
+  $("#gallery-rows").innerHTML = gallery.photos.map((photo, i) => `
+    <article class="gallery-row">
+      <figure class="row-photo-cell">${photoCell(photo)}</figure>
+      <div class="row-caption-cell">
+        <p class="caption-number">${String(i + 1).padStart(2, "0")}</p>
         <h2>${escapeHtml(photo.title)}</h2>
-        <p class="dialog-subtitle">${escapeHtml(photo.series)} · ${escapeHtml(photo.location)} · ${escapeHtml(photo.date)}</p>
-        <p>${escapeHtml(photo.caption)}</p>
-      </figcaption>
-    </figure>`);
+        ${[photo.location, photo.date].filter(Boolean).length ? `<p class="caption-meta">${escapeHtml([photo.location, photo.date].filter(Boolean).join(" · "))}</p>` : ""}
+        <p class="caption-text">${escapeHtml(photo.caption || "")}</p>
+      </div>
+    </article>`).join("");
+  window.scrollTo({ top: 0 });
 }
 
 if (document.body.dataset.page === "photos") {
-  const seriesSelect = $("#photo-series");
-  [...new Set(PHOTOS.map((photo) => photo.series))].sort().forEach((series) => {
-    const option = document.createElement("option");
-    option.value = series;
-    option.textContent = series;
-    seriesSelect.append(option);
-  });
-
-  renderPhotos();
-  ["#photo-search", "#photo-series"].forEach((selector) =>
-    $(selector).addEventListener("input", renderPhotos),
-  );
-
-  $("#photo-wall").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-photo]");
-    if (button) showPhoto(Number(button.dataset.photo));
-  });
-
-  const movePhoto = (direction) => {
-    if (!visiblePhotoIndexes.length) return;
-    currentPhotoPosition =
-      (currentPhotoPosition + direction + visiblePhotoIndexes.length) %
-      visiblePhotoIndexes.length;
-    showPhoto(visiblePhotoIndexes[currentPhotoPosition]);
-  };
-
-  $("#photo-prev").addEventListener("click", () => movePhoto(-1));
-  $("#photo-next").addEventListener("click", () => movePhoto(1));
-  document.addEventListener("keydown", (event) => {
-    if (!dialog.open) return;
-    if (event.key === "ArrowLeft") movePhoto(-1);
-    if (event.key === "ArrowRight") movePhoto(1);
-  });
+  renderGalleryIndex();
+  const route = () => renderGallery(location.hash.replace("#", ""));
+  window.addEventListener("hashchange", route);
+  route();
 }

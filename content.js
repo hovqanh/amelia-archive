@@ -450,70 +450,67 @@ const BOOKS = [
 
 /* Essays now live in essays.js (loaded by essays.html). */
 
-const PHOTOS = [
+/* Photo galleries. Each gallery becomes one tile on the Photos page
+   (title appears on hover). Clicking it opens the split view:
+   photo on the left, its caption box on the right, one row per photo.
+   To add a real photo: upload it to images/photos/, set image to that
+   path, and write the caption. Leave image as "" for a placeholder. */
+const GALLERIES = [
   {
-    title: "Sample Photograph I",
-    series: "Vietnam",
+    title: "Vietnam",
+    slug: "vietnam",
     date: "2026",
     location: "Ho Chi Minh City",
-    image: "", // e.g. "images/vietnam-01.jpg"
+    cover: "", // e.g. "images/photos/vietnam-cover.jpg"
     color: "#d9d2c3",
-    ratio: "4 / 5",
-    caption: "Replace this placeholder with your photograph and a short caption.",
+    description: "Placeholder gallery — replace these with your Vietnam photographs.",
+    photos: [
+      { title: "Placeholder I", image: "", color: "#d9d2c3", ratio: "4 / 5", date: "", location: "", caption: "Caption for this photograph. Write as much or as little as you like — this box sits beside the photo." },
+      { title: "Placeholder II", image: "", color: "#cbd5d8", ratio: "3 / 2", date: "", location: "", caption: "Landscape and portrait photos can mix; each row adjusts to the photo." },
+      { title: "Placeholder III", image: "", color: "#e0d4b8", ratio: "4 / 3", date: "", location: "", caption: "Add the place and date above the caption, or leave them blank." },
+      { title: "Placeholder IV", image: "", color: "#d5dbc9", ratio: "3 / 4", date: "", location: "", caption: "Copy a photo block to add more rows to this gallery." },
+    ],
   },
-
   {
-    title: "Sample Photograph II",
-    series: "Vietnam",
-    date: "2026",
-    location: "Ho Chi Minh City",
-    image: "",
-    color: "#cbd5d8",
-    ratio: "3 / 2",
-    caption: "Landscape and portrait images can sit together on the museum wall.",
-  },
-
-  {
-    title: "Sample Photograph III",
-    series: "Law school",
+    title: "Law School",
+    slug: "law-school",
     date: "2026",
     location: "San Diego",
-    image: "",
+    cover: "",
     color: "#d8cbcb",
-    ratio: "1 / 1",
-    caption: "Use series names to group photographs by place, season, or project.",
+    description: "Placeholder gallery for law school photographs.",
+    photos: [
+      { title: "Placeholder I", image: "", color: "#d8cbcb", ratio: "4 / 5", date: "", location: "", caption: "Caption goes here." },
+      { title: "Placeholder II", image: "", color: "#c9c7d8", ratio: "3 / 2", date: "", location: "", caption: "Caption goes here." },
+      { title: "Placeholder III", image: "", color: "#d9d2c3", ratio: "1 / 1", date: "", location: "", caption: "Caption goes here." },
+    ],
   },
-
   {
-    title: "Sample Photograph IV",
-    series: "Sketchbook",
+    title: "Sketchbook",
+    slug: "sketchbook",
     date: "2026",
     location: "Studio desk",
-    image: "",
+    cover: "",
     color: "#d5dbc9",
-    ratio: "3 / 4",
-    caption: "Sketchbook pages and stationery belong in the archive too.",
+    description: "Placeholder gallery for sketchbook pages and drawings.",
+    photos: [
+      { title: "Placeholder I", image: "", color: "#d5dbc9", ratio: "3 / 4", date: "", location: "", caption: "Caption goes here." },
+      { title: "Placeholder II", image: "", color: "#e0d4b8", ratio: "4 / 3", date: "", location: "", caption: "Caption goes here." },
+      { title: "Placeholder III", image: "", color: "#cbd5d8", ratio: "4 / 5", date: "", location: "", caption: "Caption goes here." },
+    ],
   },
-
   {
-    title: "Sample Photograph V",
-    series: "Vietnam",
-    date: "2026",
-    location: "District 1",
-    image: "",
-    color: "#e0d4b8",
-    ratio: "4 / 3",
-    caption: "Add location and date so the wall reads like a small exhibition.",
-  },
-
-  {
-    title: "Sample Photograph VI",
-    series: "Everyday",
+    title: "Everyday",
+    slug: "everyday",
     date: "2026",
     location: "California",
-    image: "",
+    cover: "",
     color: "#c9c7d8",
-    ratio: "4 / 5",
-    caption: "Ordinary days are worth framing as carefully as trips.",
+    description: "Placeholder gallery for ordinary days.",
+    photos: [
+      { title: "Placeholder I", image: "", color: "#c9c7d8", ratio: "4 / 5", date: "", location: "", caption: "Caption goes here." },
+      { title: "Placeholder II", image: "", color: "#d8cbcb", ratio: "3 / 2", date: "", location: "", caption: "Caption goes here." },
+      { title: "Placeholder III", image: "", color: "#d9d2c3", ratio: "4 / 3", date: "", location: "", caption: "Caption goes here." },
+    ],
   },
 ];

@@ -9,7 +9,7 @@ Helvetica / sleek sans-serif throughout, no build step and no dependencies.
 2. `library.html` — Reading library with shelves
 3. `essays.html` — Essay index (featured latest + recent posts, category/search filters); data in `essays.js`
    - `essays/<slug>.html` — one shareable page per essay (generated, see below)
-4. `photos.html` — Museum-wall photo archive with lightbox
+4. `photos.html` — Two-column gallery grid (title on hover); each gallery opens as split photo/caption rows
 
 The small top navigation is only there so visitors can move between your four
 pages. There is no sidebar, subscription box, or advertising.
@@ -52,9 +52,9 @@ Edit `content.js`. It contains three lists:
    node ~/workspace/goals/personal-archival-website/hidden_files/build-essay-pages.js
    ```
 
-   This writes `essays/<slug>.html` for every essay (title/subtitle/date/category/reading time, Open Graph meta, Copy link button, More essays). The index links to these pages automatically.
+   This writes `essays/<slug>.html` for every essay (title/subtitle/date/category/reading time, Open Graph meta, Share button, More essays). The index links to these pages automatically.
 4. Upload the changed files plus the new `essays/` page and images to the repository root.
-- `PHOTOS` — title, series, date, location, image, ratio, caption
+- `GALLERIES` — each gallery has title, slug, date, location, cover, description, and a `photos` list; each photo has title, image, ratio, date, location, caption. The Photos page shows galleries in a two-column grid with the title on hover; opening one (photos.html#slug) shows one row per photo: photo on the left, caption box on the right.
 
 Sample entries are placeholders. If an image or cover path is empty, the site
 creates a clean placeholder automatically.
@@ -68,7 +68,7 @@ Example paths:
 
 ```js
 cover: "covers/my-book.jpg"
-image: "images/vietnam-01.jpg"
+image: "images/photos/vietnam-01.jpg"
 ```
 
 For photographs, `ratio` controls the frame shape. Useful values include
@@ -92,7 +92,7 @@ For photographs, `ratio` controls the frame shape. Useful values include
 - `style.css` — shared white / Helvetica design system
 - `content.js` — books and photographs
 - `essays.js` — essays (migrated from Substack)
-- `app.js` — search, filters, dialogs, and photo lightbox
+- `app.js` — search, filters, book dialog, and photo galleries
 - `covers/` — book cover images
 - `images/` — profile, essay, and gallery images
 - `.nojekyll` — serve files exactly as written on GitHub Pages

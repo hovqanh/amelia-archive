@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Amelia Ho's photo archive, arranged like a museum wall.">
+  <meta name="description" content="Amelia Ho's photo archive: galleries of photographs with captions.">
   <title>Photos — Amelia Ho</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -19,28 +19,24 @@
   </header>
 
   <main class="page">
-    <header class="page-heading">
-      <p class="eyebrow">Photo archive</p>
-      <h1>Photos</h1>
-      <p>A quiet wall for images worth keeping. Click any piece to view it larger.</p>
-    </header>
+    <div id="gallery-index">
+      <header class="page-heading">
+        <p class="eyebrow">Photo archive</p>
+        <h1>Photos</h1>
+        <p>Galleries of images worth keeping. Hover a gallery, then click to open it.</p>
+      </header>
+      <section id="gallery-grid" class="photo-gallery-grid" aria-label="Photo galleries"></section>
+    </div>
 
-    <section class="toolbar compact-toolbar" aria-label="Filter photographs">
-      <label>
-        <span>Search</span>
-        <input id="photo-search" type="search" placeholder="Title, place, or series">
-      </label>
-      <label>
-        <span>Series</span>
-        <select id="photo-series">
-          <option value="all">All series</option>
-        </select>
-      </label>
-      <p id="photo-count" class="toolbar-count" aria-live="polite"></p>
-    </section>
-
-    <section id="photo-wall" class="photo-wall" aria-label="Photographs"></section>
-    <p id="photo-empty" class="empty" hidden>No photographs match that search.</p>
+    <div id="gallery-view" hidden>
+      <p class="back-row"><a href="photos.html" id="gallery-back">← All galleries</a></p>
+      <header class="gallery-heading">
+        <p class="eyebrow" id="gallery-meta"></p>
+        <h1 id="gallery-title"></h1>
+        <p id="gallery-description" class="muted"></p>
+      </header>
+      <section id="gallery-rows" class="gallery-rows" aria-label="Photographs and captions"></section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -48,14 +44,6 @@
     <a href="index.html">Back to About</a>
   </footer>
 
-  <dialog id="detail-dialog" class="detail-dialog photo-dialog">
-    <button class="dialog-close" type="button" aria-label="Close">×</button>
-    <div id="dialog-content"></div>
-    <div class="photo-nav">
-      <button id="photo-prev" type="button">← Previous</button>
-      <button id="photo-next" type="button">Next →</button>
-    </div>
-  </dialog>
 
   <script src="content.js"></script>
   <script src="app.js"></script>
