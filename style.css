@@ -469,6 +469,8 @@ a:focus-visible {
   box-shadow: 0 30px 90px rgb(0 0 0 / 0.18);
 }
 .article-dialog { width: min(820px, calc(100% - 32px)); }
+.book-review p { margin: 0 0 1em; line-height: 1.65; }
+.book-review p:last-child { margin-bottom: 0; }
 .photo-dialog { width: min(980px, calc(100% - 32px)); }
 .detail-dialog::backdrop { background: rgb(255 255 255 / 0.82); backdrop-filter: blur(5px); }
 .dialog-close {
