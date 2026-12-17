@@ -62,6 +62,7 @@ function renderLibrary() {
 
   const query = $("#book-search").value.trim().toLowerCase();
   const sections = [
+    ["favorites", "Favorite books"],
     ["recent", "Recently read"],
     ["library", "Library"],
   ];
@@ -71,7 +72,7 @@ function renderLibrary() {
     .map(([key, heading]) => {
       const books = BOOKS
         .map((book, index) => ({ book, index }))
-        .filter(({ book }) => book.section === key)
+        .filter(({ book }) => key === "favorites" ? book.favorite : book.section === key)
         .filter(({ book }) =>
           [book.title, book.author, book.format, book.shelf, book.note]
             .join(" ")
