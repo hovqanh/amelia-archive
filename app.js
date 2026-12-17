@@ -30,10 +30,18 @@ if (dialog) {
 
 function formatReview(note = "") {
   if (!note.trim()) return "";
-  return `<div class="book-review">${note
-    .trim()
-    .split(/\n\s*\n/)
-    .map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, "<br>")}</p>`)
+  const paragraphs = note.trim().split(/\n\s*\n/);
+  return `<div class="book-review">${paragraphs
+    .map((paragraph) => {
+      const lines = paragraph.split("\n").map((line) => line.trim()).filter(Boolean);
+      const html = lines
+        .map((line, index) => {
+          const separator = index === 0 ? "" : line.startsWith("- ") ? "<br>" : " ";
+          return separator + escapeHtml(line);
+        })
+        .join("");
+      return `<p>${html}</p>`;
+    })
     .join("")}</div>`;
 }
 
@@ -88,7 +96,7 @@ function renderLibrary() {
                 </button>
                 <h3>${escapeHtml(book.title)}</h3>
                 <p>${escapeHtml(book.author)}</p>
-                <p class="book-format">${escapeHtml(book.format || "Book")}${book.favorite ? " ★" : ""}</p>
+                <p class="book-format">${escapeHtml(book.format || "Book")}${book.favorite ? ' <span aria-label="favorite">★</span>' : ""}</p>
               </article>`).join("")}
           </div>
         </section>`;
@@ -113,6 +121,7 @@ if (document.body.dataset.page === "library") {
           <p class="eyebrow">${escapeHtml(book.format || "Book")} · ${escapeHtml(book.shelf)}${book.year ? ` · ${escapeHtml(book.year)}` : ""}</p>
           <h2>${escapeHtml(book.title)}</h2>
           <p class="dialog-subtitle">${escapeHtml(book.author)}</p>
+          ${book.favorite ? `<p class="favorite-note">★ Favorite</p>` : ""}
           ${book.dateRead ? `<p class="muted">Read: ${escapeHtml(book.dateRead)}</p>` : ""}
           ${formatReview(book.note)}
           <a href="https://openlibrary.org/search?q=${encodeURIComponent(`${book.title} ${book.author}`)}" target="_blank" rel="noopener">Find this book ↗</a>
