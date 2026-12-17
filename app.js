@@ -28,12 +28,6 @@ if (dialog) {
 
 /* ---------------- Library ---------------- */
 
-const statusSymbol = {
-  read: "✓",
-  reading: "◐",
-  "to-read": "○",
-};
-
 function bookCover(book, className = "book-cover") {
   if (book.cover) {
     return `<img class="${className}" src="${escapeHtml(book.cover)}" alt="Cover of ${escapeHtml(book.title)}" loading="lazy">`;
@@ -50,7 +44,6 @@ function renderLibrary() {
   if (!container) return;
 
   const query = $("#book-search").value.trim().toLowerCase();
-  const status = $("#book-status").value;
   const sections = [
     ["recent", "Recently read"],
     ["library", "Library"],
@@ -62,9 +55,8 @@ function renderLibrary() {
       const books = BOOKS
         .map((book, index) => ({ book, index }))
         .filter(({ book }) => book.section === key)
-        .filter(({ book }) => status === "all" || book.status === status)
         .filter(({ book }) =>
-          [book.title, book.author, book.shelf, book.note]
+          [book.title, book.author, book.format, book.shelf, book.note]
             .join(" ")
             .toLowerCase()
             .includes(query),
@@ -87,9 +79,7 @@ function renderLibrary() {
                 </button>
                 <h3>${escapeHtml(book.title)}</h3>
                 <p>${escapeHtml(book.author)}</p>
-                <p class="book-status" aria-label="${escapeHtml(book.status)}">
-                  ${statusSymbol[book.status] || "○"}${book.favorite ? " ★" : ""}
-                </p>
+                <p class="book-format">${escapeHtml(book.format || "Book")}${book.favorite ? " ★" : ""}</p>
               </article>`).join("")}
           </div>
         </section>`;
@@ -101,9 +91,7 @@ function renderLibrary() {
 
 if (document.body.dataset.page === "library") {
   renderLibrary();
-  ["#book-search", "#book-status"].forEach((selector) =>
-    $(selector).addEventListener("input", renderLibrary),
-  );
+  $("#book-search").addEventListener("input", renderLibrary);
 
   $("#library-sections").addEventListener("click", (event) => {
     const button = event.target.closest("[data-book]");
@@ -113,7 +101,7 @@ if (document.body.dataset.page === "library") {
       <div class="book-dialog-layout">
         ${bookCover(book, "book-cover dialog-book-cover")}
         <div>
-          <p class="eyebrow">${escapeHtml(book.shelf)}${book.year ? ` · ${escapeHtml(book.year)}` : ""}</p>
+          <p class="eyebrow">${escapeHtml(book.format || "Book")} · ${escapeHtml(book.shelf)}${book.year ? ` · ${escapeHtml(book.year)}` : ""}</p>
           <h2>${escapeHtml(book.title)}</h2>
           <p class="dialog-subtitle">${escapeHtml(book.author)}</p>
           ${book.dateRead ? `<p class="muted">Read: ${escapeHtml(book.dateRead)}</p>` : ""}
