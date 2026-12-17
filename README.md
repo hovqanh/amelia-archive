@@ -7,7 +7,8 @@ Helvetica / sleek sans-serif throughout, no build step and no dependencies.
 
 1. `index.html` — About / profile
 2. `library.html` — Reading library with shelves
-3. `essays.html` — Essay index (featured latest + recent posts) and reading view; data in `essays.js`
+3. `essays.html` — Essay index (featured latest + recent posts, category/search filters); data in `essays.js`
+   - `essays/<slug>.html` — one shareable page per essay (generated, see below)
 4. `photos.html` — Museum-wall photo archive with lightbox
 
 The small top navigation is only there so visitors can move between your four
@@ -39,7 +40,20 @@ Edit `index.html` directly:
 Edit `content.js`. It contains three lists:
 
 - `BOOKS` — title, author, year, section, format (Book/Essay/Poem), shelf, favorite, cover, note
-- `ESSAYS` (in `essays.js`) — slug, title, subtitle, date, cover image, bodyHtml; newest first, first entry is featured
+- `ESSAYS` (in `essays.js`) — slug, category (Fine art / Film), title, subtitle, date, cover image, bodyHtml; newest first, first entry is featured. Reading time is computed from the body text.
+
+### Adding an essay
+
+1. Add the entry to `essays.js` (newest first) with a unique `slug` and `category`.
+2. Put its images in `images/essays/` and reference them as `images/essays/...` in `image`/`bodyHtml`.
+3. Regenerate the shareable essay pages:
+
+   ```bash
+   node ~/workspace/goals/personal-archival-website/hidden_files/build-essay-pages.js
+   ```
+
+   This writes `essays/<slug>.html` for every essay (title/subtitle/date/category/reading time, Open Graph meta, Copy link button, More essays). The index links to these pages automatically.
+4. Upload the changed files plus the new `essays/` page and images to the repository root.
 - `PHOTOS` — title, series, date, location, image, ratio, caption
 
 Sample entries are placeholders. If an image or cover path is empty, the site
@@ -74,7 +88,7 @@ For photographs, `ratio` controls the frame shape. Useful values include
 
 ## Files
 
-- `index.html`, `library.html`, `essays.html`, `photos.html` — the four pages
+- `index.html`, `library.html`, `essays.html`, `photos.html` — the four pages, plus `essays/*.html` shareable essay pages
 - `style.css` — shared white / Helvetica design system
 - `content.js` — books and photographs
 - `essays.js` — essays (migrated from Substack)

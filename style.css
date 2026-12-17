@@ -1,8 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap");
 
 :root {
   --font-sans: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-display: "Newsreader", "Instrument Serif", Georgia, serif;
   --white: #fff;
   --ink: #171717;
   --muted: #6f6f6f;
@@ -47,9 +48,9 @@ img { max-width: 100%; }
 }
 
 .wordmark {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 1.35rem;
-  font-weight: 400;
+  font-weight: 650;
   letter-spacing: 0;
   text-decoration: none;
 }
@@ -83,12 +84,21 @@ img { max-width: 100%; }
   text-transform: uppercase;
 }
 
-h1, h2, h3 {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
+h1, h2, h3 { margin: 0; }
+
+/* Minh-style combination: large display headings in a sturdy serif,
+   everything smaller (shelf headings, book/essay titles, UI) in Instrument Sans. */
+h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+h2, h3 {
+  font-family: var(--font-sans);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
 }
 
 h1 { font-size: clamp(3rem, 7vw, 6rem); }
@@ -227,7 +237,7 @@ p { margin-top: 0; }
   text-decoration: none;
 }
 .index-rows span, .index-rows em { color: var(--muted); }
-.index-rows strong { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; letter-spacing: -0.01em; }
+.index-rows strong { font-family: var(--font-sans); font-size: 1.5rem; font-weight: 650; letter-spacing: -0.02em; }
 .index-rows em { font-style: normal; text-align: right; }
 .index-rows a:hover strong { text-decoration: underline; text-underline-offset: 5px; }
 
@@ -350,8 +360,10 @@ a:focus-visible {
 
 .book h3 {
   margin-top: 16px;
-  font-size: 0.98rem;
-  line-height: 1.25;
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
 }
 .book p {
   margin: 4px 0 0;
@@ -391,7 +403,7 @@ a:focus-visible {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
-.essay-featured h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); margin-bottom: 16px; }
+.essay-featured h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; line-height: 1.08; font-size: clamp(2rem, 4vw, 3.1rem); margin-bottom: 16px; }
 .essay-featured-image {
   display: block;
   width: 100%;
@@ -421,8 +433,8 @@ a:focus-visible {
   border-bottom: 1px solid var(--line);
 }
 .essay-row h3 {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 650;
   font-size: clamp(1.35rem, 2.6vw, 1.8rem);
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -519,6 +531,7 @@ a:focus-visible {
 .article-dialog { width: min(920px, calc(100% - 32px)); height: calc(100dvh - 32px); max-height: calc(100dvh - 32px); }
 .book-review p { margin: 0 0 1em; line-height: 1.65; }
 .book-review p:last-child { margin-bottom: 0; }
+.find-book { display: inline-block; margin-top: 28px; }
 .photo-dialog { width: min(980px, calc(100% - 32px)); }
 .detail-dialog::backdrop { background: rgb(255 255 255 / 0.82); backdrop-filter: blur(5px); }
 .dialog-close {
@@ -544,7 +557,28 @@ a:focus-visible {
 .dialog-book-cover { width: 190px; }
 .article { max-width: 680px; margin-inline: auto; }
 .article-header { margin-bottom: 40px; }
-.article-header h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 18px; }
+.article-header h1, .article-header h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; line-height: 1.08; font-size: clamp(2.1rem, 5vw, 3.2rem); margin-bottom: 18px; }
+.article-page { max-width: 900px; }
+.back-link { margin: 0 0 36px; font-size: 0.9rem; }
+.back-link a { color: var(--muted); text-decoration: none; }
+.back-link a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.share-row { margin: 18px 0 0; }
+.share-button {
+  padding: 9px 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+}
+.share-button:hover { border-color: var(--ink); }
+.essay-title-link { color: inherit; text-decoration: none; }
+.essay-title-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+a.read-more { display: inline-block; text-decoration: none; }
+a.essay-image-button { display: block; }
+a.more-essay { text-decoration: none; }
 .article-subtitle { color: var(--muted); font-size: 1.18rem; line-height: 1.5; margin-bottom: 22px; }
 .article-date {
   margin: 0;
@@ -562,18 +596,15 @@ a:focus-visible {
   text-align: justify;
   text-justify: inter-word;
   hyphens: auto;
-  text-indent: 2em;
+  text-indent: 3.5em;
 }
-/* No indent for the opening paragraph of a section, or after an image/divider. */
-.article-body > p:first-child,
-.article-body h4 + p,
-.article-body hr + p,
-.article-body figure + p { text-indent: 0; }
+/* Every body paragraph is indented, including opening paragraphs.
+   Only captions and footnotes stay flush left. */
 .article-body .footnotes p,
 .article-body figcaption { text-indent: 0; text-align: left; }
 .article-body h4 {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 650;
   font-size: 1.65rem;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -638,11 +669,11 @@ a:focus-visible {
   text-decoration: none;
 }
 .article-body .footnote-number:hover { text-decoration: underline; }
-.article-body .footnote-content p { font-size: 0.9rem; line-height: 1.6; margin: 0 0 0.5em; overflow-wrap: anywhere; }
+.article-body .footnote-content p { font-size: 0.9rem; line-height: 1.6; margin: 0 0 0.5em; overflow-wrap: anywhere; text-indent: 0; text-align: left; }
 .more-essays { margin-top: 3.5em; padding-top: 2em; border-top: 1px solid var(--line); }
 .more-essays h3 {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 650;
   font-size: 1.6rem;
   margin: 0 0 20px;
 }
@@ -663,8 +694,8 @@ a:focus-visible {
 .more-essay img { width: 110px; aspect-ratio: 4 / 3; object-fit: cover; background: #eee; }
 .more-essay strong {
   display: block;
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 650;
   font-size: 1.2rem;
   line-height: 1.25;
 }
@@ -715,7 +746,7 @@ a:focus-visible {
 
 @media (max-width: 620px) {
   .essay-toolbar { grid-template-columns: 1fr; }
-  .article-body p { text-align: left; hyphens: none; }
+  .article-body p { text-align: left; hyphens: none; text-indent: 2.5em; }
   .site-header, .page, .site-footer { width: calc(100% - 32px); }
   .site-header { align-items: flex-start; flex-direction: column; gap: 16px; }
   .page { padding-top: 44px; }
