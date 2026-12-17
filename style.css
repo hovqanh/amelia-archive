@@ -359,7 +359,8 @@ a:focus-visible {
   font-size: 0.86rem;
   line-height: 1.35;
 }
-.book-status { color: var(--ink) !important; letter-spacing: 0.12em; }
+.book-format { color: var(--muted) !important; font-size: 0.78rem !important; letter-spacing: 0.08em; text-transform: uppercase; }
+.library-toolbar { grid-template-columns: minmax(240px, 520px); }
 
 /* Essays */
 
