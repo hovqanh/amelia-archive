@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Amelia Ho's reading library: recently read books, strong influences, and shelves.">
+  <meta name="description" content="Amelia Ho's reading library: recently read books and library shelves with reviews.">
   <title>Library — Amelia Ho</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -22,24 +22,14 @@
     <header class="page-heading">
       <p class="eyebrow">Reading library</p>
       <h1>Library</h1>
-      <p>Recently read, strong influences, and the shelves I keep returning to. Click a cover for my note.</p>
+      <p>Recently read and the shelves I keep returning to. Click a cover for my review.</p>
     </header>
 
-    <section class="toolbar" aria-label="Filter books">
+    <section class="toolbar library-toolbar" aria-label="Search library">
       <label>
         <span>Search</span>
-        <input id="book-search" type="search" placeholder="Title, author, or note">
+        <input id="book-search" type="search" placeholder="Title, author, format, or review">
       </label>
-      <label>
-        <span>Status</span>
-        <select id="book-status">
-          <option value="all">All books</option>
-          <option value="read">Read</option>
-          <option value="reading">Reading</option>
-          <option value="to-read">To read</option>
-        </select>
-      </label>
-      <p class="legend"><span>✓ read</span><span>◐ reading</span><span>○ to read</span><span>★ favorite</span></p>
     </section>
 
     <div id="library-sections"></div>
