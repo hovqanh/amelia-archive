@@ -25,7 +25,12 @@
       <p>dreams, desires, and everything that i consumed</p>
     </header>
 
-    <section class="toolbar compact-toolbar essay-toolbar" aria-label="Search essays">
+    <section class="toolbar compact-toolbar essay-toolbar" aria-label="Filter essays">
+      <div class="essay-categories" role="group" aria-label="Essay categories">
+        <button type="button" class="category-button is-active" data-category="All" aria-pressed="true">All</button>
+        <button type="button" class="category-button" data-category="Fine art" aria-pressed="false">Fine art</button>
+        <button type="button" class="category-button" data-category="Film" aria-pressed="false">Film</button>
+      </div>
       <label>
         <span>Search</span>
         <input id="essay-search" type="search" placeholder="Search essays">

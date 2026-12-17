@@ -136,9 +136,22 @@ if (document.body.dataset.page === "library") {
 /* Essay data lives in essays.js (loaded only by essays.html). */
 
 function essaySearchText(essay) {
-  return [essay.title, essay.subtitle, essay.date, essay.bodyHtml.replace(/<[^>]*>/g, " ")]
+  return [essay.title, essay.subtitle, essay.date, essay.category, essay.bodyHtml.replace(/<[^>]*>/g, " ")]
     .join(" ")
     .toLowerCase();
+}
+
+function essayReadingTime(essay) {
+  const words = essay.bodyHtml
+    .replace(/<[^>]*>/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+
+function essayMeta(essay) {
+  return `${essay.date} · ${essay.category} · ${essayReadingTime(essay)} min read`;
 }
 
 function essayRow(essay, index) {
@@ -147,7 +160,7 @@ function essayRow(essay, index) {
       <div class="essay-row-text">
         <h3><button class="text-button" type="button" data-essay="${index}">${escapeHtml(essay.title)}</button></h3>
         <p class="essay-subtitle">${escapeHtml(essay.subtitle)}</p>
-        <p class="essay-meta">${escapeHtml(essay.date)}</p>
+        <p class="essay-meta">${escapeHtml(essayMeta(essay))}</p>
       </div>
       <button class="essay-image-button" type="button" data-essay="${index}" aria-label="Read ${escapeHtml(essay.title)}">
         <img class="essay-thumb" src="${escapeHtml(essay.image)}" alt="" loading="lazy">
@@ -161,11 +174,13 @@ function renderEssays() {
   if (!featured || !list || typeof ESSAYS === "undefined") return;
 
   const query = $("#essay-search").value.trim().toLowerCase();
+  const category = document.querySelector(".category-button.is-active")?.dataset.category || "All";
   const matches = ESSAYS
     .map((essay, index) => ({ essay, index }))
+    .filter(({ essay }) => category === "All" || essay.category === category)
     .filter(({ essay }) => !query || essaySearchText(essay).includes(query));
 
-  if (!query && matches.length) {
+  if (!query && category === "All" && matches.length) {
     const { essay, index } = matches[0];
     featured.innerHTML = `
       <article class="essay-featured">
@@ -173,7 +188,7 @@ function renderEssays() {
           <p class="eyebrow">Latest essay</p>
           <h2><button class="text-button" type="button" data-essay="${index}">${escapeHtml(essay.title)}</button></h2>
           <p class="essay-subtitle">${escapeHtml(essay.subtitle)}</p>
-          <p class="essay-meta">${escapeHtml(essay.date)}</p>
+          <p class="essay-meta">${escapeHtml(essayMeta(essay))}</p>
           <button class="read-more" type="button" data-essay="${index}">Read the latest <span aria-hidden="true">→</span></button>
         </div>
         <button class="essay-image-button" type="button" data-essay="${index}" aria-label="Read ${escapeHtml(essay.title)}">
@@ -184,7 +199,7 @@ function renderEssays() {
     list.innerHTML = matches.slice(1).map(({ essay, index }) => essayRow(essay, index)).join("");
   } else {
     featured.innerHTML = "";
-    $("#recent-heading").textContent = matches.length ? "Search results" : "";
+    $("#recent-heading").textContent = matches.length ? (query ? "Search results" : category) : "";
     list.innerHTML = matches.map(({ essay, index }) => essayRow(essay, index)).join("");
   }
 
@@ -202,7 +217,7 @@ function openEssay(index) {
       <header class="article-header">
         <h2>${escapeHtml(essay.title)}</h2>
         <p class="article-subtitle">${escapeHtml(essay.subtitle)}</p>
-        <p class="article-date">${escapeHtml(essay.date)}</p>
+        <p class="article-date">${escapeHtml(essayMeta(essay))}</p>
       </header>
       <div class="article-body">${essay.bodyHtml}</div>
       <nav class="more-essays" aria-label="More essays">
@@ -212,7 +227,7 @@ function openEssay(index) {
             <img src="${escapeHtml(other.image)}" alt="" loading="lazy">
             <span>
               <strong>${escapeHtml(other.title)}</strong>
-              <small>${escapeHtml(other.date)}</small>
+              <small>${escapeHtml(essayMeta(other))}</small>
             </span>
           </button>`).join("")}
       </nav>
@@ -222,6 +237,16 @@ function openEssay(index) {
 if (document.body.dataset.page === "essays" && typeof ESSAYS !== "undefined") {
   renderEssays();
   $("#essay-search").addEventListener("input", renderEssays);
+  document.querySelectorAll(".category-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".category-button").forEach((other) => {
+        const active = other === button;
+        other.classList.toggle("is-active", active);
+        other.setAttribute("aria-pressed", String(active));
+      });
+      renderEssays();
+    });
+  });
 
   document.querySelector(".essays-page").addEventListener("click", (event) => {
     const button = event.target.closest("[data-essay]");

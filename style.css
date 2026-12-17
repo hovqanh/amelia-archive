@@ -367,7 +367,20 @@ a:focus-visible {
 
 .essays-page { max-width: 900px; }
 .essays-heading h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); }
-.essay-toolbar { grid-template-columns: minmax(240px, 420px); justify-content: center; }
+.essay-toolbar { grid-template-columns: auto minmax(240px, 420px); justify-content: center; align-items: end; }
+.essay-categories { display: flex; gap: 8px; flex-wrap: wrap; }
+.category-button {
+  padding: 10px 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+}
+.category-button:hover { border-color: var(--ink); }
+.category-button.is-active { background: var(--ink); border-color: var(--ink); color: var(--white); }
 
 .essay-featured {
   display: grid;
@@ -542,7 +555,22 @@ a:focus-visible {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.article-body p { font-size: 1.06rem; line-height: 1.75; margin: 0 0 1.4em; }
+.article-body p {
+  font-size: 1.06rem;
+  line-height: 1.75;
+  margin: 0 0 1.4em;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  text-indent: 2em;
+}
+/* No indent for the opening paragraph of a section, or after an image/divider. */
+.article-body > p:first-child,
+.article-body h4 + p,
+.article-body hr + p,
+.article-body figure + p { text-indent: 0; }
+.article-body .footnotes p,
+.article-body figcaption { text-indent: 0; text-align: left; }
 .article-body h4 {
   font-family: var(--font-serif);
   font-weight: 400;
@@ -686,6 +714,8 @@ a:focus-visible {
 }
 
 @media (max-width: 620px) {
+  .essay-toolbar { grid-template-columns: 1fr; }
+  .article-body p { text-align: left; hyphens: none; }
   .site-header, .page, .site-footer { width: calc(100% - 32px); }
   .site-header { align-items: flex-start; flex-direction: column; gap: 16px; }
   .page { padding-top: 44px; }

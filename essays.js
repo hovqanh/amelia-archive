@@ -5,6 +5,7 @@
 const ESSAYS = [
   {
     slug: "mirrors-and-commodities-identification",
+    category: "Fine art",
     title: "Mirrors and Commodities: Identification and Alienation in Lacan and Adorno",
     subtitle: "Lacan traces the estranged self to the prematurity of birth, while Adorno traces it to commodity culture.",
     date: "November 10, 2026",
@@ -24,6 +25,7 @@ const ESSAYS = [
   },
   {
     slug: "the-weaknesses-of-rembrandts-masterpiece",
+    category: "Fine art",
     title: "The Weaknesses of Rembrandt’s Masterpiece “Night Watch”",
     subtitle: "Rembrandt engaged with the contemporary discourse of the lapse in martial decorum through the very weaknesses of this painting.",
     date: "August 29, 2026",
@@ -44,6 +46,7 @@ const ESSAYS = [
   },
   {
     slug: "subjective-recollection-and-defamiliarization",
+    category: "Film",
     title: "Subjective Recollection and Defamiliarization in Wong Kar-wai’s Cinematic World",
     subtitle: "A comparative analysis of \"Chungking Express\" and \"In the Mood for Love\".",
     date: "May 18, 2026",
@@ -77,6 +80,7 @@ const ESSAYS = [
   },
   {
     slug: "jacques-louis-davids-the-death-of",
+    category: "Fine art",
     title: "Jacques-Louis David’s “The Death of Marat”: The Abstraction of the Body as a Political Tactic",
     subtitle: "Jacques-Louis David's intentional abstraction in his representation of Jean-Paul Marat played into the political turmoil of the French Revolution and the legacy of Marat's martyrdom.",
     date: "May 14, 2026",
