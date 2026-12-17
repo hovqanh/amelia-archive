@@ -10,11 +10,11 @@ const BOOKS = [
     section: "recent",
     shelf: "Short stories",
     format: "Book", // Book | Essay | Poem
-    favorite: false,
+    favorite: true,
     dateRead: "June 15, 2026",
     cover: "covers/someone-who-will-love-you.jpg",
     color: "#e8c9cf",
-    note: "An enjoyable yet peculiar collection about the erratic emotions of falling in and out of love. Bob-Waksberg’s storytelling feels like a Picasso painting—seemingly scrambled, then beautifully disentangled on closer inspection. I especially loved the unorthodox formats, including board-game rules used to shape the narrative pace.",
+    note: "An enjoyable yet peculiar quick read, this collection navigates the erratic emotions of love. Raphael Bob-Waksberg’s nouveau storytelling is reminiscent of a Picasso painting—seemingly scrambled, yet beautifully disentangled upon closer inspection. I especially loved the use of unorthodox formats, such as board game rules, to dictate the narrative pace. These unique perspectives masterfully weave through the raw reality of falling in and out of love.",
   },
   {
     title: "Feeling Is the Secret",
@@ -27,7 +27,8 @@ const BOOKS = [
     dateRead: "March 24, 2026",
     cover: "covers/feeling-is-the-secret.jpg",
     color: "#d8d2c4",
-    note: "I was drawn to this book by the line, “We are eternal dreamers, dreaming non-eternal dreams.” Goddard’s law of assumption treats prayer as assuming the feeling of already having what you want, with the conscious mind impressing its desires on the subconscious. Whether or not one accepts his conjectures, it is thought-provoking and capable of inspiring positivity and hope.",
+    note: "Was drawn to the book from a quote I stumbled upon - "We are eternal dreamers, dreaming non-eternal dreams." This book is on par with modern-day manifestations and should be treated as a school of thought, not a traditional adoption of the Bible. Goddard obviously believed in God in his own way, which would be controversial to many. This book doesn't explicitly state so, but the self-exultance reverberates his belief that God and humans are one, that our imagination was God, and that the way we communicate with God is through our thoughts and imagination.
+          <p> The law of assumption is put forth strongly: "Prayer is the art of assuming the feeling of being and having that which you want (28)." On the flip side, one is prone to attracting what they do not desire by not shutting out distractions.  </p>",
   },
   {
     title: "Brushes with Power: Modern Politics and the Chinese Art of Calligraphy",
