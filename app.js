@@ -28,6 +28,15 @@ if (dialog) {
 
 /* ---------------- Library ---------------- */
 
+function formatReview(note = "") {
+  if (!note.trim()) return "";
+  return `<div class="book-review">${note
+    .trim()
+    .split(/\n\s*\n/)
+    .map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, "<br>")}</p>`)
+    .join("")}</div>`;
+}
+
 function bookCover(book, className = "book-cover") {
   if (book.cover) {
     return `<img class="${className}" src="${escapeHtml(book.cover)}" alt="Cover of ${escapeHtml(book.title)}" loading="lazy">`;
@@ -105,7 +114,7 @@ if (document.body.dataset.page === "library") {
           <h2>${escapeHtml(book.title)}</h2>
           <p class="dialog-subtitle">${escapeHtml(book.author)}</p>
           ${book.dateRead ? `<p class="muted">Read: ${escapeHtml(book.dateRead)}</p>` : ""}
-          <p>${escapeHtml(book.note)}</p>
+          ${formatReview(book.note)}
           <a href="https://openlibrary.org/search?q=${encodeURIComponent(`${book.title} ${book.author}`)}" target="_blank" rel="noopener">Find this book ↗</a>
         </div>
       </div>`);
