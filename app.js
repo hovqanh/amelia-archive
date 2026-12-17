@@ -53,7 +53,6 @@ function renderLibrary() {
   const status = $("#book-status").value;
   const sections = [
     ["recent", "Recently read"],
-    ["influences", "Strong influences, in the order I read them"],
     ["library", "Library"],
   ];
 
